@@ -1,13 +1,20 @@
-## Description
-Create a .txt file and use the following prefixes – they match the ones used in the original cargrp.dat.
-The specified car will be added to the corresponding group.
-Original cars from cargrp.dat are not removed or replaced.
-This method is ideal for adding new vehicles.
+## 🚘 Car Groups Extension
 
-Description from cargrp.dat: _For each type of ped (worker, clubber etc) we maintain a list of the cars they might drive._
-_This list is used to pick cars in a very similar way we pick peds._
+### 📄 Description
 
-## Prefixes
+Create a `.txt` file and use the following **prefixes** – they match the ones used in the original `cargrp.dat`.  
+The specified car will be **added** to the corresponding group.  
+Original cars from `cargrp.dat` are **not removed or replaced**.  
+This method is ideal for **adding new vehicles** ✅
+
+📜 From `cargrp.dat` description:  
+_“For each type of ped (worker, clubber etc) we maintain a list of the cars they might drive.  
+This list is used to pick cars in a very similar way we pick peds.”_
+
+---
+
+### 🏷️ Prefixes
+
 ```
 CARGRP_WORKERS
 CARGRP_BUSINESS
@@ -44,10 +51,14 @@ CARGRP_CHEAT2
 CARGRP_CHEAT3 
 CARGRP_CHEAT4 
 ```
-## Example line
+
+---
+
+### 🧪 Example
+
 ```
 CARGRP_GANG1 nrg500, bandito
 ```
-Effect: Gang1 - Ballas will additionally to original Majestic and Tahoma will drive NRG500 and Bandito
 
-
+🎯 **Effect**:  
+Gang1 (Ballas) will drive **NRG500** and **Bandito** in addition to their original **Majestic** and **Tahoma**.
