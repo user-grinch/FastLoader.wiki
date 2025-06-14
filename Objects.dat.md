@@ -12,18 +12,6 @@ This is especially useful when adding **custom breakable props**, **physics obje
 
 ---
 
-### ⚙️ Format
-
-Each line defines the physical properties of a map object using this structure:
-
-```
-objectName  mass  turnMass  airResist  elasticity  submerged  uproot  dmgMult  dmgEffect  colResponse  avoidCam  explosion
-fxType  fxOffsetX  fxOffsetY  fxOffsetZ  fxName
-smashMult  breakVx  breakVy  breakVz  breakRand  gunBreak  sparks
-```
-
----
-
 ### 🧩 Field Overview
 
 **General Physics:**
@@ -82,12 +70,10 @@ smashMult  breakVx  breakVy  breakVz  breakRand  gunBreak  sparks
 ### 🧪 Example
 
 ```
-prop_crate1 50.0 100.0 0.5 0.2 100 600 1.0 200 2 0 0
-1 -999.0 0.0 0.0 fx_crate_smash
-2.0 0.0 0.0 0.0 0.2 1 1
+sign_two_one, 30.0, 50.0 0.99, 0.05, 50.0, 1000.0, 1.0, 200, 1, 1, 0, 0, 0.0, 0.0, 0.0, none 150.0, 0.0, 0.0, 0.1, 0.07, 1, 0
 ```
 
-🪵 This creates a breakable crate with proper physics, effects, and spark emission.
+🪵 This creates a breakable road sign with proper physics, effects, and spark emission.
 
 ---
 
