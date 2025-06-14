@@ -57,7 +57,7 @@ CARGRP_CHEAT4
 ### 🧪 Example
 
 ```
-CARGRP_GANG1 nrg500, bandito
+CARGRP_GANG1 nrg500, sanchez
 ```
 
 🎯 **Effect**:  
