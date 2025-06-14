@@ -1,50 +1,98 @@
-## 🧱 objects.dat Extension Support
+## 🧱 object.dat Extension Support
 
 ### 📄 Description
 
-You can define new objects (props, environment elements, etc.) by creating a `.txt` file with definitions in the format used by `data/objects.dat`.
+The `object.dat` file contains **physical and behavioral definitions** for map objects (not models or draw distances – those are in IDE files).  
+This includes parameters like **mass, collision response, smashability, explosion effects, and more**.
 
-FastLoader will scan ModLoader for such `.txt` files and inject their content into the main `objects.dat` during startup.  
-This allows you to add **custom objects** without overwriting the original file or manually merging changes.
+FastLoader allows you to add new `.txt` files with properly formatted object data into ModLoader.  
+All lines will be injected into `data/object.dat` without overwriting base game entries.
 
-This feature is especially useful when working with **custom maps**, **interiors**, or **prop packs**.
+This is especially useful when adding **custom breakable props**, **physics objects**, or **exploding scenery**.
 
 ---
 
-### 📦 Format
+### ⚙️ Format
 
-Each line defines one object and follows the same format as in `objects.dat`:
+Each line defines the physical properties of a map object using this structure:
 
 ```
-ID   modelName   txdName   drawDist   flags
+objectName  mass  turnMass  airResist  elasticity  submerged  uproot  dmgMult  dmgEffect  colResponse  avoidCam  explosion
+fxType  fxOffsetX  fxOffsetY  fxOffsetZ  fxName
+smashMult  breakVx  breakVy  breakVz  breakRand  gunBreak  sparks
 ```
 
-- `ID` – unique object ID (between 15000 and 19999 recommended for user content)
-- `modelName` – name of the DFF model file (without extension)
-- `txdName` – name of the TXD texture dictionary (without extension)
-- `drawDist` – draw distance (e.g. `200.0`)
-- `flags` – object behavior flags (bitwise)
+---
 
-📘 Full documentation of `flags` is available [here](https://gta.fandom.com/wiki/Objects.dat)
+### 🧩 Field Overview
+
+**General Physics:**
+
+- `mass` – 1 to 50000 (kg)  
+- `turnMass` – kg·m² (rotational inertia)  
+- `airResist` – 0.0 = high resistance, 1.0 = no resistance  
+- `elasticity` – 0.0 = no bounce, 1.0 = full bounce  
+- `submerged` – percent submerged (10–120)  
+- `uproot` – force needed to uproot  
+- `dmgMult` – collision damage multiplier (0.1–5.0)
+
+**Damage Behavior:**
+
+- `dmgEffect` – what happens when damaged:
+  - `0`: none
+  - `1`: change model
+  - `20`: smash completely
+  - `21`: change then smash
+  - `200`: breakable
+  - `202`: breakable then removed (no respawn)
+
+- `colResponse` – special collision handling:
+  - `0`: none
+  - `1`: lamppost
+  - `2`: small box
+  - `3`: big box
+  - `4`: fence
+  - `5`: grenade
+  - `6`: swing door
+  - `7`: lock door
+  - `8`: hanging object
+  - `9`: pool ball
+
+**Camera & Explosion:**
+
+- `avoidCam` – camera avoids object (0 = no, 1 = yes)  
+- `explosion` – 0 or FX trigger (effect must be defined)
+
+**FX:**
+
+- `fxType` – 0 = none, 1 = on hit, 2 = on destroy, 3 = both  
+- `fxOffset` – x/y/z offset (x = -999.0 = collision point)  
+- `fxName` – name of FX system (or `noname` if fxType = 0)
+
+**Break Info:**
+
+- `smashMult` – 1.0 = only smashable, larger = only breakable  
+- `breakVx/Vy/Vz` – velocity of broken pieces  
+- `breakRand` – randomness of break speed  
+- `gunBreak` – 0 = not breakable by gun, 1 = breakable, 2 = smashable  
+- `sparks` – 1 = emit sparks on impact
 
 ---
 
 ### 🧪 Example
 
-To add a new vending machine prop:
-
 ```
-18000  prop_cola  vending_tex  90.0  0
+prop_crate1 50.0 100.0 0.5 0.2 100 600 1.0 200 2 0 0
+1 -999.0 0.0 0.0 fx_crate_smash
+2.0 0.0 0.0 0.0 0.2 1 1
 ```
 
-Place this line in a file named e.g. `myprops_objects.txt` and drop it into your ModLoader folder.
-
-✅ On startup, FastLoader will merge it into `objects.dat` automatically.
+🪵 This creates a breakable crate with proper physics, effects, and spark emission.
 
 ---
 
 ### 💡 Notes
 
-- Original `objects.dat` entries are preserved.
-- No need to edit or replace the base game files.
-- Combine with IPL/IDE support to spawn and define placement.
+- Place the `.txt` file into your **ModLoader** folder.
+- FastLoader merges the data on startup.
+- Combine with IDE/IPL files for full in-game integration.
