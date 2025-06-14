@@ -1,5 +1,3 @@
-## 🧱 object.dat Extension Support
-
 ### 📄 Description
 
 The `object.dat` file contains **physical and behavioral definitions** for map objects (not models or draw distances – those are in IDE files).  
