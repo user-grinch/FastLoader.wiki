@@ -44,7 +44,10 @@ CARGRP_CHEAT2
 CARGRP_CHEAT3 
 CARGRP_CHEAT4 
 ```
-
-
+## Example line
+```
+CARGRP_GANG1 nrg500, bandito
+```
+Effect: Gang1 - Ballas will additionally to original Majestic and Tahoma will drive NRG500 and Bandito
 
 
