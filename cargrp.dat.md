@@ -61,7 +61,7 @@ CARGRP_GANG1 nrg500, sanchez
 ```
 
 🎯 **Effect**:  
-Gang1 (Ballas) will drive **NRG500** and **Bandito** in addition to their original **Majestic** and **Tahoma**.
+Gang1 (Ballas) will drive **NRG500** and **Sanchez** in addition to their original **Majestic** and **Tahoma**.
 
 ![image](https://github.com/user-attachments/assets/8875dce8-a387-443f-9532-fc6c05feb240)
 
