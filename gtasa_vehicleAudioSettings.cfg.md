@@ -7,6 +7,7 @@ When you install an **added vehicle**, modders should provide an audio configura
 ```
 data/gtasa_vehicleAudioSettings.cfg
 ```
+You can also **copy an existing line** from `gtasa_vehicleAudioSettings.cfg` and change the model name for your custom car.
 
 The format is simple:  
 **car name** followed by **14 values** separated by spaces.
@@ -47,7 +48,6 @@ Below is the meaning of each field:
 ; (O) increaseTheVolume   : float
 ```
 
-You can also **copy an existing line** from `gtasa_vehicleAudioSettings.cfg` and change the model name for your custom car.
 
 ### ✅ Example
 
